@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Maintenance - AI Cement Plant Optimizer</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        .maintenance-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar.collapsed {
+            width: 80px;
+        }
+        
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-brand:hover {
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .sidebar-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .sidebar-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        
+        .sidebar-subtitle {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .sidebar-nav {
+            padding: 1rem 0;
+        }
+        
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .nav-link:hover::before {
+            left: 100%;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .nav-icon {
+            width: 20px;
+            margin-right: 1rem;
+            text-align: center;
+        }
+        
+        .nav-text {
+            font-weight: 500;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+        
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+        
+        .top-navbar {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+        
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #6c757d;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-toggle:hover {
+            color: #495057;
+            transform: scale(1.1);
+        }
+        
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .user-info:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .user-details h6 {
+            margin: 0;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .user-details small {
+            color: #6c757d;
+        }
+        
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #dc3545;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(220, 53, 69, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .content-area {
+            padding: 2rem;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .maintenance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .maintenance-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .maintenance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        
+        .alerts-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .alert-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .alert-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .alert-item.high {
+            background: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid #dc3545;
+        }
+        
+        .alert-item.medium {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+        }
+        
+        .alert-item.low {
+            background: rgba(40, 167, 69, 0.1);
+            border-left: 4px solid #28a745;
+        }
+        
+        .alert-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .alert-icon.high {
+            background: #dc3545;
+        }
+        
+        .alert-icon.medium {
+            background: #ffc107;
+        }
+        
+        .alert-icon.low {
+            background: #28a745;
+        }
+        
+        .alert-content {
+            flex: 1;
+        }
+        
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .alert-title {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .alert-severity {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .alert-severity.high {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .alert-severity.medium {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .alert-severity.low {
+            background: #28a745;
+            color: white;
+        }
+        
+        .alert-text {
+            color: #6c757d;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .alert-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .alert-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .alert-time {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .alert-cost {
+            font-weight: 600;
+            color: #dc3545;
+        }
+        
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .equipment-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .equipment-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .equipment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .equipment-name {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .equipment-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .equipment-status.operational {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .equipment-status.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .equipment-status.critical {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .equipment-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .metric-item {
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .metric-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .equipment-progress {
+            margin-bottom: 1rem;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: #e9ecef;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-fill.good {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+        
+        .progress-fill.warning {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+        }
+        
+        .progress-fill.critical {
+            background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+        }
+        
+        .maintenance-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn.primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .action-btn.primary:hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+        }
+        
+        .action-btn.secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .action-btn.secondary:hover {
+            background: #545b62;
+            transform: translateY(-1px);
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .maintenance-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="maintenance-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="sidebar-brand">
+                    <div class="sidebar-logo">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div>
+                        <div class="sidebar-title">AI Optimizer</div>
+                        <div class="sidebar-subtitle">Premium Edition</div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="sidebar-nav">
+                <div class="nav-item">
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">
+                        <i class="fas fa-tachometer-alt nav-icon"></i>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="{{ url_for('energy') }}" class="nav-link">
+                        <i class="fas fa-bolt nav-icon"></i>
+                        <span class="nav-text">Energy</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="{{ url_for('maintenance') }}" class="nav-link active">
+                        <i class="fas fa-tools nav-icon"></i>
+                        <span class="nav-text">Maintenance</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="{{ url_for('waste') }}" class="nav-link">
+                        <i class="fas fa-recycle nav-icon"></i>
+                        <span class="nav-text">Waste</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="{{ url_for('analytics') }}" class="nav-link">
+                        <i class="fas fa-chart-pie nav-icon"></i>
+                        <span class="nav-text">Analytics</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="{{ url_for('chat') }}" class="nav-link">
+                        <i class="fas fa-robot nav-icon"></i>
+                        <span class="nav-text">AI Assistant</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent">
+            <!-- Top Navbar -->
+            <div class="top-navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h4 class="mb-0">Predictive Maintenance</h4>
+                </div>
+                
+                <div class="navbar-right">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            {{ user.avatar if user else '👤' }}
+                        </div>
+                        <div class="user-details">
+                            <h6 class="mb-0">{{ user.name if user else 'User' }}</h6>
+                            <small>{{ user.role.title() if user else 'User' }}</small>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('logout') }}" class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Predictive Maintenance</h1>
+                    <p class="page-subtitle">AI-powered maintenance predictions and equipment health monitoring</p>
+                </div>
+                
+                <!-- Maintenance Grid -->
+                <div class="maintenance-grid">
+                    <div class="maintenance-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Maintenance Score</h3>
+                            <div class="badge bg-success">85/100</div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="maintenanceChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="maintenance-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Equipment Status</h3>
+                            <div class="badge bg-primary">12 Active</div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="equipmentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Alerts Section -->
+                <div class="alerts-section">
+                    <div class="card-header">
+                        <h3 class="card-title">Maintenance Alerts</h3>
+                        <button class="btn btn-primary" onclick="refreshAlerts()">
+                            <i class="fas fa-sync-alt me-2"></i>Refresh
+                        </button>
+                    </div>
+                    <div id="alertsContainer">
+                        <!-- Alerts will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Equipment Grid -->
+                <div class="equipment-grid">
+                    <div class="equipment-card">
+                        <div class="equipment-header">
+                            <div class="equipment-name">Kiln Motor A</div>
+                            <div class="equipment-status warning">Warning</div>
+                        </div>
+                        <div class="equipment-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">85%</div>
+                                <div class="metric-label">Health</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">1.2</div>
+                                <div class="metric-label">Vibration</div>
+                            </div>
+                        </div>
+                        <div class="equipment-progress">
+                            <div class="progress-label">
+                                <span>Maintenance Due</span>
+                                <span>7 days</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill warning" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="maintenance-actions">
+                            <button class="action-btn primary">Schedule</button>
+                            <button class="action-btn secondary">Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="equipment-card">
+                        <div class="equipment-header">
+                            <div class="equipment-name">Grinding Mill B</div>
+                            <div class="equipment-status operational">Operational</div>
+                        </div>
+                        <div class="equipment-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">95%</div>
+                                <div class="metric-label">Health</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">0.8</div>
+                                <div class="metric-label">Vibration</div>
+                            </div>
+                        </div>
+                        <div class="equipment-progress">
+                            <div class="progress-label">
+                                <span>Next Maintenance</span>
+                                <span>30 days</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill good" style="width: 25%"></div>
+                            </div>
+                        </div>
+                        <div class="maintenance-actions">
+                            <button class="action-btn primary">Schedule</button>
+                            <button class="action-btn secondary">Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="equipment-card">
+                        <div class="equipment-header">
+                            <div class="equipment-name">Cooling Fan C</div>
+                            <div class="equipment-status critical">Critical</div>
+                        </div>
+                        <div class="equipment-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">45%</div>
+                                <div class="metric-label">Health</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">2.1</div>
+                                <div class="metric-label">Vibration</div>
+                            </div>
+                        </div>
+                        <div class="equipment-progress">
+                            <div class="progress-label">
+                                <span>Maintenance Overdue</span>
+                                <span>2 days</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill critical" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="maintenance-actions">
+                            <button class="action-btn primary">Urgent</button>
+                            <button class="action-btn secondary">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Sidebar toggle
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+        
+        // Initialize charts
+        const maintenanceCtx = document.getElementById('maintenanceChart').getContext('2d');
+        const maintenanceChart = new Chart(maintenanceCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Healthy', 'Warning', 'Critical'],
+                datasets: [{
+                    data: [70, 25, 5],
+                    backgroundColor: ['#28a745', '#ffc107', '#dc3545'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+        
+        const equipmentCtx = document.getElementById('equipmentChart').getContext('2d');
+        const equipmentChart = new Chart(equipmentCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Kiln', 'Grinder', 'Fan', 'Conveyor', 'Crusher'],
+                datasets: [{
+                    label: 'Health Score',
+                    data: [85, 95, 45, 78, 92],
+                    backgroundColor: [
+                        '#ffc107',
+                        '#28a745',
+                        '#dc3545',
+                        '#fd7e14',
+                        '#28a745'
+                    ],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+        
+        // Load maintenance alerts
+        function loadAlerts() {
+            fetch('/api/predictive-maintenance')
+                .then(response => response.json())
+                .then(data => {
+                    displayAlerts(data.alerts);
+                })
+                .catch(error => console.error('Error fetching alerts:', error));
+        }
+        
+        function displayAlerts(alerts) {
+            const container = document.getElementById('alertsContainer');
+            
+            if (alerts.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 3rem;"></i>
+                        <h5 class="mt-3">No Active Alerts</h5>
+                        <p class="text-muted">All equipment is operating normally</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = alerts.map(alert => `
+                <div class="alert-item ${alert.severity.toLowerCase()}">
+                    <div class="alert-icon ${alert.severity.toLowerCase()}">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="alert-content">
+                        <div class="alert-header">
+                            <div class="alert-title">${alert.equipment}</div>
+                            <div class="alert-severity ${alert.severity.toLowerCase()}">${alert.severity}</div>
+                        </div>
+                        <div class="alert-text">${alert.message}</div>
+                        <div class="alert-meta">
+                            <div class="alert-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${alert.location}</span>
+                            </div>
+                            <div class="alert-time">
+                                <i class="fas fa-clock"></i>
+                                <span>${new Date(alert.timestamp).toLocaleString()}</span>
+                            </div>
+                            <div class="alert-cost">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span>$${alert.estimated_cost.toLocaleString()}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function refreshAlerts() {
+            const button = document.querySelector('.btn-primary');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Refreshing...';
+            button.disabled = true;
+            
+            loadAlerts();
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 1000);
+        }
+        
+        // Load alerts on page load
+        loadAlerts();
+        
+        // Refresh alerts every 30 seconds
+        setInterval(loadAlerts, 30000);
+    </script>
+</body>
+</html>

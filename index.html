@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Cement Plant Optimizer - Premium Industrial Intelligence</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top premium-navbar" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand premium-brand" href="#home">
+                <div class="brand-logo">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">AI Cement Optimizer</span>
+                    <span class="brand-subtitle">Premium Edition</span>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('about') }}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-login" href="{{ url_for('login') }}">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-background">
+            <div class="hero-particles"></div>
+            <div class="hero-gradient"></div>
+        </div>
+        
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            <span class="text-gradient">AI-Powered</span><br>
+                            Cement Plant<br>
+                            <span class="text-gradient">Optimization</span>
+                        </h1>
+                        <p class="hero-subtitle">
+                            Transform your industrial operations with cutting-edge AI technology. 
+                            Optimize energy consumption, predict maintenance needs, and maximize 
+                            efficiency with our premium intelligence platform.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="{{ url_for('login') }}" class="btn btn-primary btn-hero">
+                                <i class="fas fa-rocket me-2"></i>
+                                Get Started
+                            </a>
+                            <button type="button" class="btn btn-outline-light btn-hero" data-bs-toggle="modal" data-bs-target="#demoModal">
+                                <i class="fas fa-play me-2"></i>
+                                Watch Demo
+                            </button>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">87%</div>
+                                <div class="stat-label">Energy Efficiency</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">98.5%</div>
+                                <div class="stat-label">Uptime</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">$12.5K</div>
+                                <div class="stat-label">Monthly Savings</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="hero-visual">
+                        <div class="dashboard-preview">
+                            <div class="dashboard-header">
+                                <div class="dashboard-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                                <div class="dashboard-title">AI Dashboard</div>
+                            </div>
+                            <div class="dashboard-content">
+                                <div class="dashboard-chart">
+                                    <canvas id="heroChart" width="400" height="200"></canvas>
+                                </div>
+                                <div class="dashboard-metrics">
+                                    <div class="metric-item">
+                                        <i class="fas fa-thermometer-half"></i>
+                                        <span>850°C</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <i class="fas fa-bolt"></i>
+                                        <span>1200 kWh</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                        <span>1.2 rpm</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5" data-aos="fade-up">
+                    <h2 class="section-title">Premium Features</h2>
+                    <p class="section-subtitle">Advanced AI capabilities for industrial optimization</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Real-time Monitoring</h4>
+                        <p>Live sensor data visualization with intuitive charts and alerts for immediate operational insights.</p>
+                        <a href="{{ url_for('login') }}" class="feature-link">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Energy Optimization</h4>
+                        <p>ML-powered energy analysis with optimization recommendations to reduce power consumption.</p>
+                        <a href="{{ url_for('login') }}" class="feature-link">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h4>Predictive Maintenance</h4>
+                        <p>AI-driven maintenance predictions to prevent equipment failures and reduce downtime.</p>
+                        <a href="{{ url_for('login') }}" class="feature-link">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h4>Waste Management</h4>
+                        <p>Computer vision-based waste detection and classification for recycling optimization.</p>
+                        <a href="{{ url_for('login') }}" class="feature-link">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4>AI Assistant</h4>
+                        <p>Natural language interface for instant operational queries and intelligent recommendations.</p>
+                        <a href="{{ url_for('login') }}" class="feature-link">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h4>Advanced Analytics</h4>
+                        <p>Comprehensive data analysis with predictive insights and performance optimization.</p>
+                        <a href="{{ url_for('login') }}" class="feature-link">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h2 class="cta-title">Ready to Transform Your Operations?</h2>
+                    <p class="cta-subtitle">Join leading cement manufacturers using AI to optimize their processes</p>
+                    <div class="cta-buttons">
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-cta">
+                            <i class="fas fa-rocket me-2"></i>
+                            Start Free Trial
+                        </a>
+                        <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-cta">
+                            <i class="fas fa-phone me-2"></i>
+                            Contact Sales
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand">
+                        <div class="brand-logo">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div class="brand-text">
+                            <span class="brand-title">AI Cement Optimizer</span>
+                            <span class="brand-subtitle">Premium Edition</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Transforming industrial operations with cutting-edge AI technology for maximum efficiency and sustainability.
+                    </p>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Product</h5>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="{{ url_for('login') }}">Dashboard</a></li>
+                        <li><a href="{{ url_for('login') }}">Analytics</a></li>
+                        <li><a href="{{ url_for('login') }}">API</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('about') }}">About</a></li>
+                        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Status</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Connect</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p class="footer-copyright">&copy; 2024 AI Cement Plant Optimizer. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <div class="footer-legal">
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Terms of Service</a>
+                            <a href="#">Cookie Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Hero Chart
+        const heroCtx = document.getElementById('heroChart').getContext('2d');
+        new Chart(heroCtx, {
+            type: 'line',
+            data: {
+                labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+                datasets: [{
+                    label: 'Energy Usage (kWh)',
+                    data: [1200, 1150, 1300, 1250, 1100, 1200],
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        display: false
+                    },
+                    y: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+    <!-- Demo Video Modal -->
+    <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="demoModalLabel">
+                        <i class="fas fa-play-circle me-2"></i>AI Cement Plant Optimizer Demo
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="video-container">
+                        <div class="demo-video-placeholder">
+                            <div class="video-content">
+                                <i class="fas fa-play-circle fa-4x mb-3"></i>
+                                <h4>Interactive Demo Video</h4>
+                                <p class="mb-4">Watch how our AI-powered platform transforms cement plant operations</p>
+                                
+                                <!-- Demo Features -->
+                                <div class="demo-features">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="demo-feature">
+                                                <i class="fas fa-chart-line text-primary me-2"></i>
+                                                <span>Real-time Dashboard</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="demo-feature">
+                                                <i class="fas fa-bolt text-warning me-2"></i>
+                                                <span>Energy Optimization</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="demo-feature">
+                                                <i class="fas fa-tools text-info me-2"></i>
+                                                <span>Predictive Maintenance</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="demo-feature">
+                                                <i class="fas fa-recycle text-success me-2"></i>
+                                                <span>Waste Management</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Demo Stats -->
+                                <div class="demo-stats mt-4">
+                                    <div class="row text-center">
+                                        <div class="col-4">
+                                            <div class="demo-stat">
+                                                <div class="stat-number">87%</div>
+                                                <div class="stat-label">Efficiency Gain</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="demo-stat">
+                                                <div class="stat-number">$2.5M</div>
+                                                <div class="stat-label">Annual Savings</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="demo-stat">
+                                                <div class="stat-number">23%</div>
+                                                <div class="stat-label">Waste Reduction</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- CTA Buttons -->
+                                <div class="demo-actions mt-4">
+                                    <a href="{{ url_for('login') }}" class="btn btn-primary me-3">
+                                        <i class="fas fa-rocket me-2"></i>Try Live Demo
+                                    </a>
+                                    <a href="{{ url_for('contact') }}" class="btn btn-outline-primary">
+                                        <i class="fas fa-phone me-2"></i>Contact Sales
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .demo-video-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #3b82f6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .video-content {
+            padding: 2rem;
+        }
+        
+        .demo-features {
+            margin: 2rem 0;
+        }
+        
+        .demo-feature {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0;
+            font-weight: 500;
+        }
+        
+        .demo-stats {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+        
+        .demo-stat .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .demo-stat .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .demo-actions {
+            text-align: center;
+        }
+    </style>
+</body>
+</html>

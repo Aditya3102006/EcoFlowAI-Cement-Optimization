@@ -1,0 +1,13 @@
+flask==2.3.3
+flask-cors==4.0.0
+numpy==1.24.3
+pandas==2.0.2
+scikit-learn==1.7.2
+tensorflow==2.18.0
+opencv-python==4.12.0.88
+pillow==11.1.0
+nltk==3.9.1
+python-dotenv==1.0.1
+requests==2.32.3
+schedule==1.2.2
+joblib==1.5.2
